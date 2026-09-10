@@ -1,0 +1,355 @@
+{
+  "dns": {
+    "final": "remote-dns",
+    "independent_cache": true,
+    "rules": [
+      {
+        "domain": [
+          "localhost",
+          "local"
+        ],
+        "server": "local-dns"
+      },
+      {
+        "domain": [
+          "t82.ib0.com"
+        ],
+        "server": "direct-dns"
+      }
+    ],
+    "servers": [
+      {
+        "server": "223.5.5.5",
+        "tag": "local-dns",
+        "type": "udp"
+      },
+      {
+        "server": "223.5.5.5",
+        "tag": "direct-dns",
+        "type": "udp"
+      },
+      {
+        "detour": "proxy",
+        "domain_resolver": "local-dns",
+        "path": "/dns-query",
+        "server": "cloudflare-dns.com",
+        "tag": "remote-dns",
+        "type": "https"
+      }
+    ],
+    "strategy": "prefer_ipv4"
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:11111",
+      "secret": ""
+    }
+  },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "listen_port": 1087,
+      "tag": "http-in",
+      "type": "http"
+    },
+    {
+      "listen": "127.0.0.1",
+      "listen_port": 1080,
+      "tag": "socks-in",
+      "type": "socks"
+    }
+  ],
+  "log": {
+    "level": "info",
+    "output": "/Users/hut/.V2rayU/core.log",
+    "timestamp": true
+  },
+  "outbounds": [
+    {
+      "domain_resolver": "direct-dns",
+      "password": "d1fc40b9-ea35-41c4-96b9-5d719a75471f",
+      "server": "t82.ib0.com",
+      "server_port": 443,
+      "tag": "proxy",
+      "tls": {
+        "alpn": [],
+        "enabled": true,
+        "insecure": false,
+        "server_name": "t82.flyuid.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "type": "anytls"
+    },
+    {
+      "tag": "direct",
+      "type": "direct"
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "local-dns",
+    "rule_set": [
+      {
+        "format": "binary",
+        "path": "/usr/local/v2rayu/bin/sing-box/rule-set/geoip-cn.srs",
+        "tag": "geoip-cn",
+        "type": "local"
+      },
+      {
+        "format": "binary",
+        "path": "/usr/local/v2rayu/bin/sing-box/rule-set/geosite-category-ads-all.srs",
+        "tag": "geosite-category-ads-all",
+        "type": "local"
+      },
+      {
+        "format": "binary",
+        "path": "/usr/local/v2rayu/bin/sing-box/rule-set/geosite-cn.srs",
+        "tag": "geosite-cn",
+        "type": "local"
+      },
+      {
+        "format": "binary",
+        "path": "/usr/local/v2rayu/bin/sing-box/rule-set/geosite-geolocation-!cn.srs",
+        "tag": "geosite-geolocation-!cn",
+        "type": "local"
+      }
+    ],
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "action": "reject",
+        "network": [
+          "udp"
+        ],
+        "port": [
+          443
+        ]
+      },
+      {
+        "action": "reject",
+        "rule_set": [
+          "geosite-category-ads-all"
+        ]
+      },
+      {
+        "domain_suffix": [
+          "anthropic.com",
+          "claude.ai",
+          "claude.com",
+          "openai.com",
+          "chatgpt.com",
+          "oaistatic.com",
+          "oaiusercontent.com",
+          "oaistatsig.com",
+          "sora.com",
+          "ai.com",
+          "gemini.google.com",
+          "deepmind.com",
+          "deepmind.google",
+          "meta.ai",
+          "ai.meta.com",
+          "llama.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "apd-pcdnwxlogin.teg.tencent-cloud.net",
+          "btrace.qq.com",
+          "dldir1.qq.com",
+          "slife.xy-asia.com",
+          "soup.v.qq.com",
+          "vweixinf.tc.qq.com",
+          "weixin110.qq.com",
+          "wup.imtt.qq.com",
+          "weixin.qq.com",
+          "weixin.qq.com.cn",
+          "wx.qq.com",
+          "weixin.com",
+          "wechat.com",
+          "servicewechat.com",
+          "weixinbridge.com",
+          "weixinsxy.com",
+          "wechatlegal.net",
+          "wechatos.net",
+          "wxapp.tc.qq.com",
+          "wxs.qq.com",
+          "tenpay.com",
+          "wechatpay.com",
+          "qlogo.cn",
+          "qpic.cn",
+          "wx.gtimg.com",
+          "vweixinthumb.tc.qq.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "qq.com",
+          "tencent.com",
+          "tencent-cloud.net",
+          "idqqimg.com",
+          "myapp.com",
+          "qzone.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "gmail.com",
+          "googlemail.com",
+          "mail.google.com",
+          "inbox.google.com",
+          "contacts.google.com",
+          "calendar.google.com",
+          "chat.google.com",
+          "hangouts.google.com",
+          "meet.google.com",
+          "drive.google.com",
+          "docs.google.com",
+          "sheets.google.com",
+          "slides.google.com",
+          "script.google.com",
+          "accounts.google.com",
+          "withgoogle.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "163.com",
+          "126.com",
+          "yeah.net",
+          "netease.com",
+          "mail.163.com",
+          "qiye.163.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "bilibili.com",
+          "bilibili.tv",
+          "biliapi.com",
+          "biliapi.net",
+          "bilivideo.com",
+          "bilivideo.cn",
+          "hdslb.com",
+          "acgvideo.com",
+          "im9.com",
+          "biliintl.com"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "domain_suffix": [
+          "alipay.com",
+          "alipay.com.cn",
+          "alipay.cn",
+          "alipay.hk",
+          "alipay.net",
+          "alipayobjects.com",
+          "alipaydns.com",
+          "alipaylog.com",
+          "alipaymo.com",
+          "alipayplus.com",
+          "alipay-eco.com",
+          "alipaydev.com",
+          "ifaa.org.cn",
+          "sinopayment.com.cn"
+        ],
+        "outbound": "proxy"
+      },
+      {
+        "outbound": "proxy",
+        "rule_set": [
+          "geosite-geolocation-!cn"
+        ]
+      },
+      {
+        "domain": [
+          "localhost"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "outbound": "direct",
+        "rule_set": [
+          "geosite-cn"
+        ]
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      },
+      {
+        "outbound": "direct",
+        "rule_set": [
+          "geoip-cn"
+        ]
+      },
+      {
+        "domain": [
+          "alidns.com",
+          "doh.pub",
+          "dot.pub",
+          "360.cn",
+          "onedns.net"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "ip_cidr": [
+          "223.5.5.5",
+          "223.6.6.6",
+          "2400:3200::1",
+          "2400:3200:baba::1",
+          "119.29.29.29",
+          "1.12.12.12",
+          "120.53.53.53",
+          "2402:4e00::",
+          "2402:4e00:1::",
+          "180.76.76.76",
+          "2400:da00::6666",
+          "114.114.114.114",
+          "114.114.115.115",
+          "114.114.114.119",
+          "114.114.115.119",
+          "114.114.114.110",
+          "114.114.115.110",
+          "180.184.1.1",
+          "180.184.2.2",
+          "101.226.4.6",
+          "218.30.118.6",
+          "123.125.81.6",
+          "140.207.198.6",
+          "1.2.4.8",
+          "210.2.4.8",
+          "52.80.66.66",
+          "117.50.22.22",
+          "2400:7fc0:849e:200::4",
+          "2404:c2c0:85d8:901::4",
+          "117.50.10.10",
+          "52.80.52.52",
+          "2400:7fc0:849e:200::8",
+          "2404:c2c0:85d8:901::8",
+          "117.50.60.30",
+          "52.80.60.30"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "invert": true,
+        "outbound": "proxy",
+        "rule_set": [
+          "geoip-cn"
+        ]
+      }
+    ]
+  }
+}

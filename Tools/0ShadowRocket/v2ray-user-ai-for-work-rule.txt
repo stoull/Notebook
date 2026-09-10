@@ -1,0 +1,179 @@
+! Put user rules line by line in this file.
+! See https://adblockplus.org/en/filter-cheatsheet
+
+! ========== Base rules ==========
+||githubusercontent.com
+||api.github.com
+||business.page
+||certificate-transparency.org
+|http://zhenxiang.biz
+/^https?:\/\/[^\/]+blogspot\.(.*)/
+
+@@||.google.com
+||mail.google.com
+
+! Here is the comments, below are the custom settings
+@@||douban.com
+@@||faceboo.com
+@@||x.com
+@@||firebase-settings.crashlytics.com
+@@||cn.investing.com
+
+! ========== AI: Claude Code / Claude / Anthropic ==========
+||anthropic.com
+||claude.ai
+||claude.com
+
+! ========== AI: ChatGPT / OpenAI ==========
+||openai.com
+||chatgpt.com
+||oaistatic.com
+||oaiusercontent.com
+||oaistatsig.com
+||sora.com
+||ai.com
+
+! ========== AI: Google Gemini ==========
+! Must come after @@||.google.com to take effect, same pattern as ||mail.google.com
+||gemini.google.com
+||deepmind.com
+||deepmind.google
+
+! ========== AI: Meta AI ==========
+||meta.ai
+||ai.meta.com
+||llama.com
+
+! ========== WeChat ==========
+||apd-pcdnwxlogin.teg.tencent-cloud.net
+||btrace.qq.com
+||dldir1.qq.com
+||slife.xy-asia.com
+||soup.v.qq.com
+||vweixinf.tc.qq.com
+||weixin110.qq.com
+||wup.imtt.qq.com
+||weixin.qq.com
+||weixin.qq.com.cn
+||wx.qq.com
+||weixin.com
+||wechat.com
+||servicewechat.com
+||weixinbridge.com
+||weixinsxy.com
+||wechatlegal.net
+||wechatos.net
+||wxapp.tc.qq.com
+||wxs.qq.com
+||tenpay.com
+||wechatpay.com
+||qlogo.cn
+||qpic.cn
+||wx.gtimg.com
+||vweixinthumb.tc.qq.com
+! Note: WeChat carrier-hosted IP ranges / ASN (IP-CIDR, IP-ASN) cannot be expressed in this format, omitted, still need to be configured separately in Shadowrocket
+
+! ========== QQ App ==========
+||qq.com
+||tencent.com
+||tencent-cloud.net
+||idqqimg.com
+||myapp.com
+||qzone.com
+! Note: USER-AGENT rules (QQ*/TIM*/MicroMessenger*/WeChat*) cannot be expressed in this format, omitted
+
+! ========== Google Mail ==========
+||gmail.com
+||googlemail.com
+||inbox.google.com
+||contacts.google.com
+||calendar.google.com
+||chat.google.com
+||hangouts.google.com
+||meet.google.com
+||drive.google.com
+||docs.google.com
+||sheets.google.com
+||slides.google.com
+||script.google.com
+||accounts.google.com
+||withgoogle.com
+
+! ========== NetEase Mail ==========
+||163.com
+||126.com
+||yeah.net
+||netease.com
+||mail.163.com
+||qiye.163.com
+
+! ========== Bilibili ==========
+||bilibili.com
+||bilibili.tv
+||biliapi.com
+||biliapi.net
+||bilivideo.com
+||bilivideo.cn
+||hdslb.com
+||acgvideo.com
+||im9.com
+||biliintl.com
+! Note: USER-AGENT rules (Bilibili*/bili*) cannot be expressed in this format, omitted
+
+! ========== Alipay ==========
+||alipay.com
+||alipay.com.cn
+||alipay.cn
+||alipay.hk
+||alipay.net
+||alipayobjects.com
+||alipaydns.com
+||alipaylog.com
+||alipaymo.com
+||alipayplus.com
+||alipay-eco.com
+||alipaydev.com
+||ifaa.org.cn
+||sinopayment.com.cn
+! Note: USER-AGENT rules (Alipay*/AliPay*) cannot be expressed in this format, omitted
+
+! ========== Direct (no proxy): common overseas sites ==========
+! Note: these sites are typically blocked and unreachable direct in mainland China.
+! Set below as @@|| direct (no proxy) per your request. If your current network
+! cannot reach these sites directly, these rules will make them fail to load --
+! if you actually meant "route them through the proxy", remove the @@|| prefix
+! and use || instead (see the AI/WeChat/etc sections above for that pattern).
+
+! Google Search (already covered by @@||.google.com above, listed here for clarity)
+@@||google.com
+@@||www.google.com
+
+! Facebook
+@@||facebook.com
+@@||fb.com
+@@||fb.me
+@@||facebook.net
+@@||fbcdn.net
+
+! X (Twitter) (already has @@||x.com, additional related domains below)
+@@||twitter.com
+@@||twimg.com
+@@||t.co
+
+! YouTube
+@@||youtube.com
+@@||youtu.be
+@@||ytimg.com
+@@||youtube-nocookie.com
+@@||googlevideo.com
+
+! Instagram
+@@||instagram.com
+@@||cdninstagram.com
+
+! Messenger
+@@||messenger.com
+
+! The Guardian
+@@||theguardian.com
+@@||guim.co.uk

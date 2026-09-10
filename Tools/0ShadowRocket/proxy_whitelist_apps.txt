@@ -1,6 +1,6 @@
 # Shadowrocket Rule
 # PROXY: 微信 / QQ / Gmail / 网易邮箱 / B站 / 支付宝 / 中国银行 / 招商银行 / 涨乐财富通 / 天天基金 / 雪球
-# DIRECT: Google搜索 / Facebook / X / YouTube / Instagram / Messenger
+# DIRECT: Google搜索 / Facebook / X / YouTube / Instagram / Messenger / theguardian.com
 # 用法：粘贴到 [Rule] 下；保存后点「使用配置」，确认黄点在本配置上
 
 [General]
